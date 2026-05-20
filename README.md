@@ -17,6 +17,11 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
 
 ### Launcher-Specific Features / ランチャー固有機能
 
+#### Antigravity CLI Launcher
+- **Permission Check Skip Option**: `--dangerously-skip-permissions` flag (enabled by default) / 権限チェックスキップオプション（デフォルト有効）
+- **Sandbox Option**: `--sandbox` flag (enabled by default) / サンドボックスオプション（デフォルト有効）
+- **Continue Option**: `--continue` flag (enabled by default) / 会話継続オプション（デフォルト有効）
+
 #### Claude Code Launcher
 - **Permission Check Skip Option**: `--dangerously-skip-permissions` flag (enabled by default) / 権限チェックスキップオプション（デフォルト有効）
 
@@ -30,6 +35,7 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
 
 | Tool / ツール | Launcher / ランチャー | Uninstaller / アンインストーラー | Purpose / 用途 |
 |------|----------|-------------|---------|
+| **Google Antigravity** | AntigravityLauncher.exe | AntigravityUninstaller.exe | Google's terminal-first AI agent suite / Google のターミナルファースト AI エージェントスイート |
 | **Google Gemini** | GeminiLauncher.exe | GeminiUninstaller.exe | Google's AI CLI tool / Google の AI CLI ツール |
 | **Anthropic Claude Code** | ClaudeCodeLauncher.exe | ClaudeCodeUninstaller.exe | Anthropic's AI coding assistant / Anthropic の AI コーディングアシスタント |
 | **OpenAI Codex** | CodexLauncher.exe | CodexUninstaller.exe | OpenAI's AI coding tool / OpenAI の AI コーディングツール |
@@ -38,17 +44,18 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
 
 ### Using the Launchers / ランチャーの使用方法
 
-1. **Launch / 起動**: Double-click any launcher executable (e.g., `GeminiLauncher.exe`) / 任意のランチャー実行ファイル（例：`GeminiLauncher.exe`）をダブルクリック
+1. **Launch / 起動**: Double-click any launcher executable (e.g., `AntigravityLauncher.exe`) / 任意のランチャー実行ファイル（例：`AntigravityLauncher.exe`）をダブルクリック
 2. **Set Work Directory / 作業フォルダ設定**: Use Browse button to select folder (default: Desktop) / Browseボタンでフォルダを選択（デフォルト: デスクトップ）
 3. **Configure Options / オプション設定**: 
+   - Antigravity CLI: Toggle permission skip, sandbox, and continue options / 権限スキップ、サンドボックス、セッション継続オプションを切り替え
    - Claude Code: Toggle permission check skip option / 権限チェックスキップオプションを切り替え
    - Codex: Toggle bypass approvals option / 承認バイパスオプションを切り替え
    - Gemini: Toggle YOLO mode option / YOLOモードオプションを切り替え
 4. **Start / 起動**: Click "Start" button to begin / 「Start」ボタンをクリックして開始
 
 #### First-time Execution Auto-Process / 初回実行時の自動処理
-- ✅ Node.js verification and auto-installation (using winget) / Node.js の確認・自動インストール（winget使用）
-- ✅ AI CLI tool verification and auto-installation (using npm) / AI CLI ツールの確認・自動インストール（npm使用）
+- ✅ Node.js verification and auto-installation (using winget) (Note: Antigravity CLI does not require Node.js and skips this step) / Node.js の確認・自動インストール（winget使用）（注意：Antigravity CLIはNode.js不要のためこのステップをスキップします）
+- ✅ AI CLI tool verification and auto-installation (using npm or official script) / AI CLI ツールの確認・自動インストール（npmまたは公式スクリプト使用）
 - ✅ Automatic restart after 3 seconds to update environment variables / 環境変数更新のため3秒後に自動再起動
 - ✅ Launch AI CLI in specified work folder / 指定した作業フォルダで AI CLI 起動
 
@@ -58,14 +65,15 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
 2. **Select Options / オプション選択**:
    - 🔸 **Uninstall AI CLI only / AI CLI のみアンインストール** (recommended / 推奨)
    - 🔸 **Uninstall AI CLI and Node.js / AI CLI と Node.js をアンインストール**
+   - *(Note: AntigravityUninstaller does not require Node.js, so it runs the uninstallation directly without options / 注意: AntigravityUninstallerはNode.js不要のため、オプション選択画面はなく直接アンインストールを実行します)*
 3. **Execute / 実行**: Click "Execute Uninstall" button / `アンインストール実行` ボタンをクリック
 4. **Confirm / 確認**: Select "Yes" in confirmation dialog / 確認ダイアログで「はい」を選択
 
 #### Uninstallation Process / アンインストール処理
-- ✅ NPM package uninstallation / NPMパッケージのアンインストール
+- ✅ NPM package uninstallation (or directory removal for Antigravity) / NPMパッケージのアンインストール（Antigravityの場合はディレクトリ削除）
 - ✅ Command file removal (`.cmd`, `.ps1`, etc.) / コマンドファイルの削除（`.cmd`、`.ps1`など）
-- ✅ Configuration folder cleanup (`.claude`, etc.) / 設定フォルダのクリーンアップ（`.claude`など）
-- ✅ Optional Node.js removal via winget / winget経由でのNode.js削除（オプション）
+- ✅ Configuration folder cleanup (`.antigravity`, `.claude`, etc.) / 設定フォルダのクリーンアップ（`.antigravity`、`.claude`など）
+- ✅ Optional Node.js removal via winget (excluding Antigravity) / winget経由でのNode.js削除（オプション、Antigravityを除く）
 
 ## 💻 System Requirements / システム要件
 
@@ -95,6 +103,7 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
 
 ### Installation Targets / インストール対象
 - **Node.js**: `OpenJS.NodeJS` (Latest LTS) / 最新LTS
+- **Google Antigravity CLI**: `agy` (Installed via official script) / 公式スクリプト経由でインストール
 - **Google Gemini CLI**: `@google/gemini-cli` (Latest) / 最新版
 - **Anthropic Claude Code**: `@anthropic-ai/claude-code` (Latest) / 最新版
 - **OpenAI Codex**: `@openai/codex` (Latest) / 最新版
@@ -112,6 +121,14 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
 ```
 📁 Project Root/ プロジェクトルート/
 ├── 📄 README.md                    # This file / このファイル
+├── 📁 AntigravityLauncher/
+│   ├── 💻 AntigravityLauncher.cs        
+│   ├── ⚙️ AntigravityLauncher.csproj   
+│   └── 📋 app.manifest              # DPI awareness manifest / DPI認識マニフェスト
+├── 📁 AntigravityUninstaller/
+│   ├── 💻 AntigravityUninstaller.cs     
+│   ├── ⚙️ AntigravityUninstaller.csproj
+│   └── 📋 app.manifest              # DPI awareness manifest / DPI認識マニフェスト
 ├── 📁 GeminiLauncher/
 │   ├── 💻 GeminiLauncher.cs        
 │   ├── ⚙️ GeminiLauncher.csproj   
@@ -147,6 +164,8 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
 
 **Development Build / 開発用ビルド:**
 ```bash
+dotnet build "AntigravityLauncher/AntigravityLauncher.csproj"
+dotnet build "AntigravityUninstaller/AntigravityUninstaller.csproj"
 dotnet build "GeminiLauncher/GeminiLauncher.csproj"
 dotnet build "GeminiUninstaller/GeminiUninstaller.csproj"
 dotnet build "ClaudeCodeLauncher/ClaudeCodeLauncher.csproj"
@@ -159,6 +178,8 @@ dotnet build "CodexUninstaller/CodexUninstaller.csproj"
 
 個別にビルドする場合 / Individual build:
 ```bash
+dotnet build "AntigravityLauncher/AntigravityLauncher.csproj" -c Release
+dotnet build "AntigravityUninstaller/AntigravityUninstaller.csproj" -c Release
 dotnet build "GeminiLauncher/GeminiLauncher.csproj" -c Release
 dotnet build "GeminiUninstaller/GeminiUninstaller.csproj" -c Release
 dotnet build "ClaudeCodeLauncher/ClaudeCodeLauncher.csproj" -c Release
@@ -169,6 +190,8 @@ dotnet build "CodexUninstaller/CodexUninstaller.csproj" -c Release
 
 すべてのプロジェクトを一度にリリースビルドする場合 / Build all projects in Release mode at once:
 ```bash
+cd AntigravityLauncher && dotnet build -c Release && cd ..
+cd AntigravityUninstaller && dotnet build -c Release && cd ..
 cd GeminiLauncher && dotnet build -c Release && cd ..
 cd GeminiUninstaller && dotnet build -c Release && cd ..
 cd ClaudeCodeLauncher && dotnet build -c Release && cd ..
@@ -179,6 +202,8 @@ cd CodexUninstaller && dotnet build -c Release && cd ..
 
 **Release Publication / リリース用発行:**
 ```bash
+dotnet publish AntigravityLauncher -c Release
+dotnet publish AntigravityUninstaller -c Release
 dotnet publish GeminiLauncher -c Release
 dotnet publish GeminiUninstaller -c Release
 dotnet publish ClaudeCodeLauncher -c Release
@@ -194,6 +219,8 @@ dotnet publish CodexUninstaller -c Release
 - Executables are generated in each project's `bin\Release\net481\win-x64\` directory
 
 **Output Files / 出力ファイル:**
+- `AntigravityLauncher.exe` → `AntigravityLauncher/bin/Release/net481/win-x64/`
+- `AntigravityUninstaller.exe` → `AntigravityUninstaller/bin/Release/net481/win-x64/`
 - `GeminiLauncher.exe` → `GeminiLauncher/bin/Release/net481/win-x64/`
 - `GeminiUninstaller.exe` → `GeminiUninstaller/bin/Release/net481/win-x64/`
 - `ClaudeCodeLauncher.exe` → `ClaudeCodeLauncher/bin/Release/net481/win-x64/`
