@@ -31,15 +31,11 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
   - **Approve on My Behalf / 代理で承認**: Auto-review approval requests while retaining workspace sandboxing / ワークスペースのサンドボックスを維持しつつ、承認要求を自動レビュー
   - **Ask for Approval / 承認を求める**: Ask before actions outside the workspace or requiring network access (recommended) / ワークスペース外の操作やネットワークアクセス時に承認を求める（推奨）
 
-#### Gemini Launcher
-- **YOLO Mode Option**: `--yolo` flag (can be set via command line or checkbox) / YOLOモードオプション（コマンドラインまたはチェックボックスで設定可能）
-
 ## 📦 Included Applications / 含まれるアプリケーション
 
 | Tool / ツール | Launcher / ランチャー | Uninstaller / アンインストーラー | Purpose / 用途 |
 |------|----------|-------------|---------|
 | **Google Antigravity** | AntigravityLauncher.exe | AntigravityUninstaller.exe | Google's terminal-first AI agent suite / Google のターミナルファースト AI エージェントスイート |
-| **Google Gemini** | GeminiLauncher.exe | GeminiUninstaller.exe | Google's AI CLI tool / Google の AI CLI ツール |
 | **Anthropic Claude Code** | ClaudeCodeLauncher.exe | ClaudeCodeUninstaller.exe | Anthropic's AI coding assistant / Anthropic の AI コーディングアシスタント |
 | **OpenAI Codex** | CodexLauncher.exe | CodexUninstaller.exe | OpenAI's AI coding tool / OpenAI の AI コーディングツール |
 
@@ -53,7 +49,6 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
    - Antigravity CLI: Toggle permission skip, sandbox, and continue options / 権限スキップ、サンドボックス、セッション継続オプションを切り替え
    - Claude Code: Toggle permission check skip option / 権限チェックスキップオプションを切り替え
    - Codex: Select Full Access, Approve on My Behalf, or Ask for Approval from the execution permission dropdown / 実行権限ドロップダウンから「フルアクセス」「代理で承認」「承認を求める」を選択
-   - Gemini: Toggle YOLO mode option / YOLOモードオプションを切り替え
 4. **Start / 起動**: Click "Start" button to begin / 「Start」ボタンをクリックして開始
 
 #### First-time Execution Auto-Process / 初回実行時の自動処理
@@ -107,7 +102,6 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
 ### Installation Targets / インストール対象
 - **Node.js**: `OpenJS.NodeJS` (Latest LTS) / 最新LTS
 - **Google Antigravity CLI**: `agy` (Installed via official script) / 公式スクリプト経由でインストール
-- **Google Gemini CLI**: `@google/gemini-cli` (Latest) / 最新版
 - **Anthropic Claude Code**: `@anthropic-ai/claude-code` (Latest) / 最新版
 - **OpenAI Codex**: `@openai/codex` (Latest) / 最新版
 
@@ -131,14 +125,6 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
 ├── 📁 AntigravityUninstaller/
 │   ├── 💻 AntigravityUninstaller.cs     
 │   ├── ⚙️ AntigravityUninstaller.csproj
-│   └── 📋 app.manifest              # DPI awareness manifest / DPI認識マニフェスト
-├── 📁 GeminiLauncher/
-│   ├── 💻 GeminiLauncher.cs        
-│   ├── ⚙️ GeminiLauncher.csproj   
-│   └── 📋 app.manifest              # DPI awareness manifest / DPI認識マニフェスト
-├── 📁 GeminiUninstaller/
-│   ├── 💻 GeminiUninstaller.cs     
-│   ├── ⚙️ GeminiUninstaller.csproj
 │   └── 📋 app.manifest              # DPI awareness manifest / DPI認識マニフェスト
 ├── 📁 ClaudeCodeLauncher/
 │   ├── 💻 ClaudeCodeLauncher.cs    
@@ -169,8 +155,6 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
 ```bash
 dotnet build "AntigravityLauncher/AntigravityLauncher.csproj"
 dotnet build "AntigravityUninstaller/AntigravityUninstaller.csproj"
-dotnet build "GeminiLauncher/GeminiLauncher.csproj"
-dotnet build "GeminiUninstaller/GeminiUninstaller.csproj"
 dotnet build "ClaudeCodeLauncher/ClaudeCodeLauncher.csproj"
 dotnet build "ClaudeCodeUninstaller/ClaudeCodeUninstaller.csproj"
 dotnet build "CodexLauncher/CodexLauncher.csproj"
@@ -183,8 +167,6 @@ dotnet build "CodexUninstaller/CodexUninstaller.csproj"
 ```bash
 dotnet build "AntigravityLauncher/AntigravityLauncher.csproj" -c Release
 dotnet build "AntigravityUninstaller/AntigravityUninstaller.csproj" -c Release
-dotnet build "GeminiLauncher/GeminiLauncher.csproj" -c Release
-dotnet build "GeminiUninstaller/GeminiUninstaller.csproj" -c Release
 dotnet build "ClaudeCodeLauncher/ClaudeCodeLauncher.csproj" -c Release
 dotnet build "ClaudeCodeUninstaller/ClaudeCodeUninstaller.csproj" -c Release
 dotnet build "CodexLauncher/CodexLauncher.csproj" -c Release
@@ -195,8 +177,6 @@ dotnet build "CodexUninstaller/CodexUninstaller.csproj" -c Release
 ```bash
 cd AntigravityLauncher && dotnet build -c Release && cd ..
 cd AntigravityUninstaller && dotnet build -c Release && cd ..
-cd GeminiLauncher && dotnet build -c Release && cd ..
-cd GeminiUninstaller && dotnet build -c Release && cd ..
 cd ClaudeCodeLauncher && dotnet build -c Release && cd ..
 cd ClaudeCodeUninstaller && dotnet build -c Release && cd ..
 cd CodexLauncher && dotnet build -c Release && cd ..
@@ -207,8 +187,6 @@ cd CodexUninstaller && dotnet build -c Release && cd ..
 ```bash
 dotnet publish AntigravityLauncher -c Release
 dotnet publish AntigravityUninstaller -c Release
-dotnet publish GeminiLauncher -c Release
-dotnet publish GeminiUninstaller -c Release
 dotnet publish ClaudeCodeLauncher -c Release
 dotnet publish ClaudeCodeUninstaller -c Release
 dotnet publish CodexLauncher -c Release
@@ -224,8 +202,6 @@ dotnet publish CodexUninstaller -c Release
 **Output Files / 出力ファイル:**
 - `AntigravityLauncher.exe` → `AntigravityLauncher/bin/Release/net481/win-x64/`
 - `AntigravityUninstaller.exe` → `AntigravityUninstaller/bin/Release/net481/win-x64/`
-- `GeminiLauncher.exe` → `GeminiLauncher/bin/Release/net481/win-x64/`
-- `GeminiUninstaller.exe` → `GeminiUninstaller/bin/Release/net481/win-x64/`
 - `ClaudeCodeLauncher.exe` → `ClaudeCodeLauncher/bin/Release/net481/win-x64/`
 - `ClaudeCodeUninstaller.exe` → `ClaudeCodeUninstaller/bin/Release/net481/win-x64/`
 - `CodexLauncher.exe` → `CodexLauncher/bin/Release/net481/win-x64/`
