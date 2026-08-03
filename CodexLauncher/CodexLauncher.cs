@@ -7,13 +7,20 @@ using System.Windows.Forms;
 
 namespace CodexLauncher
 {
+    public enum ApprovalMode
+    {
+        FullAccess,
+        AutoReview,
+        AskForApproval
+    }
+
     public class CodexLauncherForm : Form
     {
         private TextBox _workDirTextBox = null!;
         private Button _browseButton = null!;
         private Button _startButton = null!;
         private TextBox _logTextBox = null!;
-        private CheckBox _bypassApprovalsCheckBox = null!;
+        private ComboBox _approvalModeComboBox = null!;
 
         // Constants
         private const string NODE_WINGET_ID = "OpenJS.NodeJS.LTS";
@@ -27,14 +34,16 @@ namespace CodexLauncher
 
         private readonly bool _autoStart;
         private readonly string? _savedWorkDir;
+        private readonly ApprovalMode? _savedApprovalMode;
 
-        public CodexLauncherForm(bool autoStart = false, string? savedWorkDir = null)
+        public CodexLauncherForm(bool autoStart = false, string? savedWorkDir = null, ApprovalMode? savedApprovalMode = null)
         {
             _autoStart = autoStart;
             _savedWorkDir = savedWorkDir;
+            _savedApprovalMode = savedApprovalMode;
             InitializeComponent();
             _workDirTextBox.Text = _savedWorkDir ?? Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-            _bypassApprovalsCheckBox.Checked = true; // Default ON
+            SelectApprovalMode(_savedApprovalMode ?? ApprovalMode.FullAccess);
         }
 
         private void InitializeComponent()
@@ -76,16 +85,28 @@ namespace CodexLauncher
             _browseButton.Click += BrowseButton_Click;
             mainTable.Controls.Add(_browseButton, 2, 0);
 
-            // Bypass approvals checkbox
-            _bypassApprovalsCheckBox = new CheckBox 
-            { 
-                Text = IsJapanese ? "承認とサンドボックスをバイパス (--dangerously-bypass-approvals-and-sandbox)" : "Bypass approvals and sandbox (--dangerously-bypass-approvals-and-sandbox)",
-                AutoSize = true,
+            var approvalModeGroup = new GroupBox
+            {
+                Text = IsJapanese ? "実行権限" : "Execution permissions",
+                Dock = DockStyle.Fill,
                 Margin = new Padding(0, 5, 0, 5),
                 Font = new System.Drawing.Font("Yu Gothic UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point)
             };
-            mainTable.SetColumnSpan(_bypassApprovalsCheckBox, 3);
-            mainTable.Controls.Add(_bypassApprovalsCheckBox, 0, 1);
+            _approvalModeComboBox = new ComboBox
+            {
+                Dock = DockStyle.Top,
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Font = new System.Drawing.Font("Yu Gothic UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point)
+            };
+            _approvalModeComboBox.Items.AddRange(new object[]
+            {
+                IsJapanese ? "フルアクセス（承認なし・サンドボックスなし）" : "Full access (no approvals or sandbox)",
+                IsJapanese ? "代理で承認（自動レビュー）" : "Approve on my behalf (auto-review)",
+                IsJapanese ? "承認を求める（推奨）" : "Ask for approval (recommended)"
+            });
+            approvalModeGroup.Controls.Add(_approvalModeComboBox);
+            mainTable.SetColumnSpan(approvalModeGroup, 3);
+            mainTable.Controls.Add(approvalModeGroup, 0, 1);
 
             // Log text box
             _logTextBox = new TextBox
@@ -226,7 +247,7 @@ namespace CodexLauncher
             Log(IsJapanese ? $"環境変数を更新するため、{RESTART_DELAY_MS / 1000}秒後にアプリケーションを自動再起動します..." : $"Restarting application in {RESTART_DELAY_MS / 1000} seconds to update environment variables...");
             await Task.Delay(RESTART_DELAY_MS);
             Log(IsJapanese ? "アプリケーションを再起動中..." : "Restarting application...");
-            RestartApplication(workDir);
+            RestartApplication(workDir, GetSelectedApprovalMode());
         }
 
         private async Task StartCodexCli(string workDir)
@@ -243,7 +264,7 @@ namespace CodexLauncher
                 return;
             }
 
-            LaunchCodexInNewWindow(workDir, workingCommand, _bypassApprovalsCheckBox.Checked);
+            LaunchCodexInNewWindow(workDir, workingCommand, GetSelectedApprovalMode());
             Log(IsJapanese ? "Codex CLIが正常に起動しました。ランチャーを終了します..." : "Codex CLI started successfully. Closing launcher...");
             await Task.Delay(UI_DELAY_MS);
             Application.Exit();
@@ -275,9 +296,34 @@ namespace CodexLauncher
             return null;
         }
 
-        private static void LaunchCodexInNewWindow(string workDir, string command, bool bypassApprovalsAndSandbox)
+        private ApprovalMode GetSelectedApprovalMode()
         {
-            var codexCommand = bypassApprovalsAndSandbox ? $"{command} --dangerously-bypass-approvals-and-sandbox" : command;
+            return _approvalModeComboBox.SelectedIndex switch
+            {
+                1 => ApprovalMode.AutoReview,
+                2 => ApprovalMode.AskForApproval,
+                _ => ApprovalMode.FullAccess
+            };
+        }
+
+        private void SelectApprovalMode(ApprovalMode approvalMode)
+        {
+            _approvalModeComboBox.SelectedIndex = approvalMode switch
+            {
+                ApprovalMode.AutoReview => 1,
+                ApprovalMode.AskForApproval => 2,
+                _ => 0
+            };
+        }
+
+        private static void LaunchCodexInNewWindow(string workDir, string command, ApprovalMode approvalMode)
+        {
+            var codexCommand = approvalMode switch
+            {
+                ApprovalMode.AutoReview => $"{command} --sandbox workspace-write --ask-for-approval on-request -c approvals_reviewer=auto_review",
+                ApprovalMode.AskForApproval => $"{command} --sandbox workspace-write --ask-for-approval on-request",
+                _ => $"{command} --dangerously-bypass-approvals-and-sandbox"
+            };
             var codePage = IsJapanese ? 932 : 65001;
             var setupAndRun = $"chcp {codePage} >nul & cd /d \"{workDir}\" && {codexCommand}";
 
@@ -524,7 +570,7 @@ namespace CodexLauncher
             }
         }
 
-        private void RestartApplication(string? workDir = null)
+        private void RestartApplication(string? workDir = null, ApprovalMode? approvalMode = null)
         {
             try
             {
@@ -536,6 +582,11 @@ namespace CodexLauncher
                 if (!string.IsNullOrEmpty(workDir))
                 {
                     arguments = $"--auto-start --work-dir \"{workDir}\"";
+                }
+
+                if (approvalMode.HasValue)
+                {
+                    arguments += $" --approval-mode {approvalMode.Value}";
                 }
                 
                 Process.Start(new ProcessStartInfo
@@ -629,14 +680,15 @@ namespace CodexLauncher
             // Application.SetHighDpiMode is not available in .NET Framework 4.8.1
             // DPI awareness should be set via app.manifest if needed
             
-            var (autoStart, workDir) = ParseCommandLineArgs(args);
-            Application.Run(new CodexLauncherForm(autoStart, workDir));
+            var (autoStart, workDir, approvalMode) = ParseCommandLineArgs(args);
+            Application.Run(new CodexLauncherForm(autoStart, workDir, approvalMode));
         }
         
-        private static (bool AutoStart, string? WorkDir) ParseCommandLineArgs(string[] args)
+        private static (bool AutoStart, string? WorkDir, ApprovalMode? ApprovalMode) ParseCommandLineArgs(string[] args)
         {
             var autoStart = false;
             string? workDir = null;
+            ApprovalMode? approvalMode = null;
             
             for (int i = 0; i < args.Length; i++)
             {
@@ -652,10 +704,17 @@ namespace CodexLauncher
                             i++;
                         }
                         break;
+                    case "--approval-mode":
+                        if (i + 1 < args.Length && Enum.TryParse(args[i + 1], true, out ApprovalMode parsedApprovalMode))
+                        {
+                            approvalMode = parsedApprovalMode;
+                            i++;
+                        }
+                        break;
                 }
             }
             
-            return (autoStart, workDir);
+            return (autoStart, workDir, approvalMode);
         }
     }
 

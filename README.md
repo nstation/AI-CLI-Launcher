@@ -26,7 +26,10 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
 - **Permission Check Skip Option**: `--dangerously-skip-permissions` flag (enabled by default) / 権限チェックスキップオプション（デフォルト有効）
 
 #### Codex Launcher
-- **Bypass Approvals Option**: `--bypass-approvals` flag (enabled by default) / 承認バイパスオプション（デフォルト有効）
+- **Execution Permission Dropdown / 実行権限ドロップダウン**: Choose one of three execution modes / 次の3つの実行モードから1つを選択
+  - **Full Access / フルアクセス**: No approvals or sandbox (`--dangerously-bypass-approvals-and-sandbox`) / 承認とサンドボックスを無効化
+  - **Approve on My Behalf / 代理で承認**: Auto-review approval requests while retaining workspace sandboxing / ワークスペースのサンドボックスを維持しつつ、承認要求を自動レビュー
+  - **Ask for Approval / 承認を求める**: Ask before actions outside the workspace or requiring network access (recommended) / ワークスペース外の操作やネットワークアクセス時に承認を求める（推奨）
 
 #### Gemini Launcher
 - **YOLO Mode Option**: `--yolo` flag (can be set via command line or checkbox) / YOLOモードオプション（コマンドラインまたはチェックボックスで設定可能）
@@ -49,7 +52,7 @@ Windows向けの AI CLI ツールを簡単に利用するための包括的な G
 3. **Configure Options / オプション設定**: 
    - Antigravity CLI: Toggle permission skip, sandbox, and continue options / 権限スキップ、サンドボックス、セッション継続オプションを切り替え
    - Claude Code: Toggle permission check skip option / 権限チェックスキップオプションを切り替え
-   - Codex: Toggle bypass approvals option / 承認バイパスオプションを切り替え
+   - Codex: Select Full Access, Approve on My Behalf, or Ask for Approval from the execution permission dropdown / 実行権限ドロップダウンから「フルアクセス」「代理で承認」「承認を求める」を選択
    - Gemini: Toggle YOLO mode option / YOLOモードオプションを切り替え
 4. **Start / 起動**: Click "Start" button to begin / 「Start」ボタンをクリックして開始
 
